@@ -478,7 +478,7 @@ function Rituals({ go }) {
   const groups = [
     ['Candles', 'Long before jewellery, protection was a smell and a flame.', [['Loban', 'Frankincense resin, the smoke carried through Indian homes at dusk to clear the evil eye.'], ['Furnace', 'Woodsmoke and hot glass, from the wood-fired furnace in Görece.'], ['Neem', 'Green neem leaf and vetiver. The neem is India’s protective tree.']]],
     ['Fragrance', 'One scent, worn where the kajal dot goes.', [['Kajal, eau de parfum', 'Soot, smoked oud and a trace of rose. Applied behind the ear.']]],
-    ['To give', 'For a new home, and for the five days of light.', [['The Threshold', 'A Loban candle and a small cobalt glass eye to hang inside the front door, facing the family. For a griha pravesh.'], ['The Five Days', 'A box of five sealed drawers, opened from Dhanteras to Bhai Dooj. A gold-dipped glass bead, a silver pot of kajal, a Loban candle, a length of black silk to tie, and a sealed ledger card for one sibling to write to another. A numbered edition of 500.']]],
+    ['To give', 'For a new home, and for the twelve nights before Christmas.', [['The Threshold', 'A Loban candle and a small cobalt glass eye to hang inside the front door, facing the family. For a griha pravesh.'], ['The Twelve Nights', 'A cabinet of twelve sealed drawers, opened one each night from the fourteenth of December to Christmas Day. A gold-dipped glass bead, a silver pot of kajal, a cobalt eye for the tree, a length of black silk to tie, the Loban, Furnace and Neem candles in miniature, a vial of Kajal, a silver ledger pen and a linen handkerchief marked with the house knot. On the twelfth night, a small 22K gold eye and a sealed ledger card, to be written to the person the year was spent protecting. Every piece is engraved with the year. One hundred are made each year, and never again.']]],
   ]
   return (
     <section className="page narrow">
@@ -489,7 +489,7 @@ function Rituals({ go }) {
           <ol className="usteps">{items.map(([t, d], j) => <li key={t}><em>{j + 1}</em><div><strong>{t}</strong><p>{d}</p></div></li>)}</ol>
         </div>
       ))}
-      <p className="soft small center" style={{ marginTop: 48 }}>Available at the salons and by request. The Five Days is offered to clients of the house first.</p>
+      <p className="soft small center" style={{ marginTop: 48 }}>The candles, the fragrance and The Threshold are available at the salons and by request. The Twelve Nights cannot be bought. It is sent, by hand, to one hundred people the house chooses each year, and each name is written in the ledger.</p>
       <div className="center"><button className="btn-o" onClick={() => go('boutiques')}>Request an appointment</button></div>
     </section>
   )
