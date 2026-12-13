@@ -316,7 +316,7 @@ function Maison({ go }) {
           <p>VELATA does not name its founders. The only names the house keeps are those of its givers, written once in the ledger.</p>
           <p>The house began with two workshops. In Görece, a village outside İzmir, one family has drawn blue glass from a wood-fired furnace since 1962. In the walled city of Jaipur, a setter’s bench has held stones in gold for four generations. Both made objects against the evil eye, and both kept their finest work out of sight. In Görece, the bluest bead hung inside the front door, facing the family. In Jaipur, the back of a pendant was enamelled more carefully than its face, because the back was what the wearer felt.</p>
           <p>It began, too, with a black thread. A grandmother tied one on a wrist before every exam and would not let it be bought. “Protection has to come from someone,” she said. The house has kept her rule.</p>
-          <p>The atelier opened in Jaipur in 2014, with four artisans and one bound ledger. Every object made since is written in it.</p>
+          <p>VELATA was founded in 2026, with four artisans in Jaipur and one bound ledger. The first page was written in 2027, and every object made since is written in it.</p>
         </div>
       </div>
       <div className="split">
