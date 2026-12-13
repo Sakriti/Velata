@@ -149,7 +149,7 @@ function Footer({ go }) {
       </div>
       <div className="emb"><Mark s={44} /></div>
       <div className="fl">{[['services', 'Contact us'], ['services', 'Care & services'], ['boutiques', 'Boutiques'], ['ledger', 'The Ledger'], ['maison', 'The Maison'], ['rituals', 'House Rituals'], ['maison', 'Apprenticeships']].map(([id, t], i) => <button key={i} onClick={() => go(id)}>{t}</button>)}</div>
-      <div className="fl"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></div>
+      <div className="fl"><a href="https://www.instagram.com/velata.maison/" target="_blank" rel="noopener">Instagram</a></div>
       <div className="legal"><button onClick={() => go('legal')}>Legal</button><button onClick={() => go('legal')}>Privacy</button><button onClick={() => go('legal')}>Conditions of sale</button><b>© VELATA 2027</b></div>
       <p className="fict">VELATA is a fictional maison created for the Luxury Marketing course, BIMTECH, 2026.</p>
     </footer>
