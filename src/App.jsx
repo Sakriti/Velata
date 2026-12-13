@@ -11,7 +11,7 @@ const objects = [
 ]
 const byId = Object.fromEntries(objects.map((o) => [o.id, o]))
 const names = [['nazar', 'Türkiye'], ['mati', 'Greece'], ['malocchio', 'Italy'], ['ayin hara', 'Israel'], ['mal de ojo', 'Latin America'], ['nazar na lage', 'India']]
-const nav = [['home', 'Home'], ['collections', 'Collections'], ['maison', 'The Maison'], ['ledger', 'The Ledger'], ['film', 'The Film'], ['boutiques', 'Boutiques'], ['services', 'Client Services']]
+const nav = [['home', 'Home'], ['collections', 'Collections'], ['rituals', 'House Rituals'], ['maison', 'The Maison'], ['ledger', 'The Ledger'], ['film', 'The Film'], ['boutiques', 'Boutiques'], ['services', 'Client Services']]
 
 /* ---------------- marks & icons ---------------- */
 const Mark = ({ s = 30 }) => <img src="media/monogram.png" alt="" width={s} height={Math.round(s * 0.926)} className="mark" />
@@ -148,7 +148,7 @@ function Footer({ go }) {
         </form>
       </div>
       <div className="emb"><Mark s={44} /></div>
-      <div className="fl">{[['services', 'Contact us'], ['services', 'Care & services'], ['boutiques', 'Boutiques'], ['ledger', 'The Ledger'], ['maison', 'The Maison'], ['maison', 'Apprenticeships']].map(([id, t], i) => <button key={i} onClick={() => go(id)}>{t}</button>)}</div>
+      <div className="fl">{[['services', 'Contact us'], ['services', 'Care & services'], ['boutiques', 'Boutiques'], ['ledger', 'The Ledger'], ['maison', 'The Maison'], ['rituals', 'House Rituals'], ['maison', 'Apprenticeships']].map(([id, t], i) => <button key={i} onClick={() => go(id)}>{t}</button>)}</div>
       <div className="fl"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></div>
       <div className="legal"><button onClick={() => go('legal')}>Legal</button><button onClick={() => go('legal')}>Privacy</button><button onClick={() => go('legal')}>Conditions of sale</button><b>© VELATA 2027</b></div>
       <p className="fict">VELATA is a fictional maison created for the Luxury Marketing course, BIMTECH, 2026.</p>
@@ -244,7 +244,7 @@ function Home({ go }) {
         </div>
       </section>
       <section className="sec">
-        <div className="sech"><p className="eyebrow">Collections</p><h2>Six objects, and no more</h2><Thread /></div>
+        <div className="sech"><p className="eyebrow">Collections</p><h2>The Founding Six</h2><p className="lede">Six permanent objects. One new object joins them each year, never more.</p><Thread /></div>
         <Strip go={go} />
         <div className="center"><button className="btn-o" onClick={() => go('collections')}>View all objects</button></div>
       </section>
@@ -260,8 +260,9 @@ function Home({ go }) {
 function Collections({ go }) {
   return (
     <section className="sec page">
-      <div className="ptitle"><p className="eyebrow">Collections</p><h1>The objects</h1><p className="lede">Six objects, each drawn from a tradition of protection. Made to order in numbered editions.</p><Thread /></div>
+      <div className="ptitle"><p className="eyebrow">Collections</p><h1>The objects</h1><p className="lede">The Founding Six, each drawn from a tradition of protection and made to order in numbered editions. One new object joins them each year.</p><Thread /></div>
       <div className="grid">{objects.map((o) => <Card key={o.id} o={o} go={go} />)}</div>
+      <div className="center" style={{ marginTop: 64 }}><p className="soft">Smaller gifts, in the same spirit</p><button className="ul" onClick={() => go('rituals')}>The House Rituals</button></div>
     </section>
   )
 }
@@ -288,6 +289,7 @@ function Product({ id, go }) {
           <Acc t="Description" open>{o.from}. {o.ed}. Made to order, twelve to twenty weeks from request to fitting.</Acc>
           <Acc t="The making">{o.make}</Acc>
           <Acc t="Materials and dimensions">{o.mat}. {o.size}. Gold is chosen for what each object must do. The heirloom pieces are 22K, because kundan setting needs gold soft enough to move under the hand. Objects that must hold their shape every day are 18K.</Acc>
+          <Acc t="Family colours">Every first object is made with cobalt glass. Families who return to the house are invited to choose a glass colour of their own, recorded in the ledger.</Acc>
           <Acc t="Care and services">{o.care} Every VELATA object may also enter the Re-Given programme: when it passes to the next generation, the house restores it and records the new giver.</Acc>
           <Acc t="Presentation">Delivered in the house box, wrapped in unbleached cotton, sealed in wax and accompanied by its numbered ledger card.</Acc>
         </div>
@@ -461,7 +463,34 @@ function Services({ go }) {
         <ol className="usteps">{[['Returned', 'The object is brought to the Mehrauli salon. The atelier that made it inspects it, refinishes the gold and replaces the cord. There is no charge.'], ['Recorded', 'The new giver’s name is written in the ledger beneath the first. The serial never changes, and the first giver’s name is never removed.'], ['Received', 'The new wearer is invited for a fitting, and the new giver may tie the cord. The object begins its second life with two names behind it.']].map(([t, d], j) => <li key={t}><em>{j + 1}</em><div><strong>{t}</strong><p>{d}</p></div></li>)}</ol>
         <p className="soft small">VELATA does not buy back or resell its objects, and objects sold on through other channels leave the ledger.</p>
       </div>
+      <div className="regiven">
+        <p className="eyebrow">Family colours</p>
+        <h2>A colour that belongs to one family</h2>
+        <p className="lede">Every first object is made with cobalt glass. When a family returns to the house, with a third object or when an object is Re-Given, the house invites them to choose a glass colour of their own from the Görece furnace: emerald, garnet, saffron or smoke.</p>
+        <p className="soft small">The colour is recorded in the ledger and made only for that family from then on. It is offered by the house and cannot be requested.</p>
+      </div>
       <p className="soft small center">Apprenticeships: the house takes new apprentices each year in Görece and Jaipur. Letters to ateliers@velata.in</p>
+    </section>
+  )
+}
+
+function Rituals({ go }) {
+  const groups = [
+    ['Candles', 'Long before jewellery, protection was a smell and a flame.', [['Loban', 'Frankincense resin, the smoke carried through Indian homes at dusk to clear the evil eye.'], ['Furnace', 'Woodsmoke and hot glass, from the wood-fired furnace in Görece.'], ['Neem', 'Green neem leaf and vetiver. The neem is India’s protective tree.']]],
+    ['Fragrance', 'One scent, worn where the kajal dot goes.', [['Kajal, eau de parfum', 'Soot, smoked oud and a trace of rose. Applied behind the ear.']]],
+    ['To give', 'For a new home, and for the five days of light.', [['The Threshold', 'A Loban candle and a small cobalt glass eye to hang inside the front door, facing the family. For a griha pravesh.'], ['The Five Days', 'A box of five sealed drawers, opened from Dhanteras to Bhai Dooj. A gold-dipped glass bead, a silver pot of kajal, a Loban candle, a length of black silk to tie, and a sealed ledger card for one sibling to write to another. A numbered edition of 500.']]],
+  ]
+  return (
+    <section className="page narrow">
+      <div className="ptitle"><p className="eyebrow">The House Rituals</p><h1>Smaller gifts, in the same spirit</h1><p className="lede">Smoke, scent and thread were the first protections. The rituals are the house’s smaller gifts, made with the same materials as the objects.</p><Thread /></div>
+      {groups.map(([h, l, items]) => (
+        <div key={h} className="regiven" style={{ marginTop: 56 }}>
+          <p className="eyebrow">{h}</p><p className="lede">{l}</p>
+          <ol className="usteps">{items.map(([t, d], j) => <li key={t}><em>{j + 1}</em><div><strong>{t}</strong><p>{d}</p></div></li>)}</ol>
+        </div>
+      ))}
+      <p className="soft small center" style={{ marginTop: 48 }}>Available at the salons and by request. The Five Days is offered to clients of the house first.</p>
+      <div className="center"><button className="btn-o" onClick={() => go('boutiques')}>Request an appointment</button></div>
     </section>
   )
 }
@@ -483,7 +512,7 @@ function Legal() {
 }
 
 /* ---------------- app ---------------- */
-const pages = ['home', 'collections', 'maison', 'ledger', 'film', 'boutiques', 'services', 'legal', ...objects.map((o) => o.id)]
+const pages = ['home', 'collections', 'maison', 'ledger', 'film', 'boutiques', 'services', 'legal', 'rituals', ...objects.map((o) => o.id)]
 const readHash = () => { const h = location.hash.slice(1); return pages.includes(h) ? h : 'home' }
 
 export default function App() {
@@ -508,7 +537,7 @@ export default function App() {
   const replay = () => { if (route === 'home') { scrollTo(0, 0); setIntro(true) } else go('home') }
   let body
   if (byId[route]) body = <Product id={route} go={go} />
-  else body = { home: <Home go={go} />, collections: <Collections go={go} />, maison: <Maison go={go} />, ledger: <Ledger />, film: <Film go={go} />, boutiques: <Boutiques />, services: <Services go={go} />, legal: <Legal /> }[route]
+  else body = { home: <Home go={go} />, collections: <Collections go={go} />, maison: <Maison go={go} />, ledger: <Ledger />, film: <Film go={go} />, boutiques: <Boutiques />, services: <Services go={go} />, legal: <Legal />, rituals: <Rituals go={go} /> }[route]
   return (
     <>
       {intro && <Opening done={endIntro} />}
