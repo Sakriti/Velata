@@ -272,7 +272,7 @@ function Product({ id, go }) {
   const next = objects[(i + 1) % objects.length]
   return (
     <section className="page prod">
-      <div className="pv">{o.img ? <div className="gal">{o.img.map((src, k) => <figure key={src}><img src={src} alt={o.n + ', ' + o.cap[k].toLowerCase()} /><figcaption>{o.cap[k]}</figcaption></figure>)}</div> : <span className="tile xl"><Sketch k={id} /></span>}</div>
+      <div className="pv">{o.img ? <div className="gal">{[...o.img, `media/camp-${o.id}.webp`].map((src, k) => <figure key={src}><img src={src} alt={o.n + ', ' + (k < 2 ? o.cap[k].toLowerCase() : 'from the campaign')} loading="lazy" /><figcaption>{k < 2 ? o.cap[k] : 'From the campaign'}</figcaption></figure>)}</div> : <span className="tile xl"><Sketch k={id} /></span>}</div>
       <div className="pi">
         <p className="crumb"><button onClick={() => go('collections')}>Collections</button> / {o.n}</p>
         <Sketch k={id} key={id} />
