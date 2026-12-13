@@ -150,7 +150,7 @@ function Footer({ go }) {
       <div className="emb"><Mark s={44} /></div>
       <div className="fl">{[['services', 'Contact us'], ['services', 'Care & services'], ['boutiques', 'Boutiques'], ['ledger', 'The Ledger'], ['maison', 'The Maison'], ['maison', 'Apprenticeships']].map(([id, t], i) => <button key={i} onClick={() => go(id)}>{t}</button>)}</div>
       <div className="fl"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></div>
-      <div className="legal"><span>Legal</span><span>Privacy</span><span>Conditions of sale</span><b>© VELATA 2027</b></div>
+      <div className="legal"><button onClick={() => go('legal')}>Legal</button><button onClick={() => go('legal')}>Privacy</button><button onClick={() => go('legal')}>Conditions of sale</button><b>© VELATA 2027</b></div>
       <p className="fict">VELATA is a fictional maison created for the Luxury Marketing course, BIMTECH, 2026.</p>
     </footer>
   )
@@ -443,7 +443,6 @@ function Services({ go }) {
     ['How do I acquire The Given?', 'The Given is requested by the person who will give it, through an appointment at a salon. The wearer cannot request it for themselves.'],
     ['Are prices shown online?', 'Prices are shared during your appointment. Every object is made to order.'],
     ['How long does an object take?', 'Twelve to twenty weeks from request to fitting.'],
-    ['What is the Re-Given programme?', 'When a VELATA object passes to the next generation, the house restores it and records the new giver in the ledger.'],
     ['Do you deliver?', 'Objects are fitted and handed over in person, at a salon or at a trunk show.'],
   ]
   return (
@@ -455,13 +454,36 @@ function Services({ go }) {
         <div><h3>Visit us</h3><button className="ul" onClick={() => go('boutiques')}>Book an appointment</button></div>
       </div>
       <div className="accs">{faq.map(([q, a]) => <Acc key={q} t={q}>{a}</Acc>)}</div>
+      <div className="regiven" id="regiven">
+        <p className="eyebrow">Re-Given</p>
+        <h2>When an object passes on</h2>
+        <p className="lede">A VELATA object is never sold a second time. It can only be given again: to a child, at a wedding, or after a loss. The Re-Given programme is how the house receives it.</p>
+        <ol className="usteps">{[['Returned', 'The object is brought to the Mehrauli salon. The atelier that made it inspects it, refinishes the gold and replaces the cord. There is no charge.'], ['Recorded', 'The new giver’s name is written in the ledger beneath the first. The serial never changes, and the first giver’s name is never removed.'], ['Received', 'The new wearer is invited for a fitting, and the new giver may tie the cord. The object begins its second life with two names behind it.']].map(([t, d], j) => <li key={t}><em>{j + 1}</em><div><strong>{t}</strong><p>{d}</p></div></li>)}</ol>
+        <p className="soft small">VELATA does not buy back or resell its objects, and objects sold on through other channels leave the ledger.</p>
+      </div>
       <p className="soft small center">Apprenticeships: the house takes new apprentices each year in Görece and Jaipur. Letters to ateliers@velata.in</p>
     </section>
   )
 }
 
+function Legal() {
+  const items = [
+    ['Hallmarking', 'Every VELATA object in gold is hallmarked by a BIS-recognised assaying and hallmarking centre before it is given. The hallmark carries three marks: the BIS logo, the purity (22K916 or 18K750) and a six-digit alphanumeric HUID, unique to the object. You can check any HUID in the BIS CARE app, under Verify HUID. The house records the HUID in the ledger beside the serial.'],
+    ['Taxes', 'Prices shared at your appointment exclude GST. Gold jewellery carries 3% GST, shown separately on your invoice.'],
+    ['Payment', 'A deposit of half the price is taken when an object is requested; the balance is due at the fitting. Deposits are refundable until the glass is cut.'],
+    ['Privacy', 'The ledger records the giver’s name, the serial and the HUID. It is never published. The online lookup shows the year and the object, never a name.'],
+    ['About this site', 'VELATA is a fictional maison created for the Luxury Marketing course at BIMTECH, 2026. Product images are AI-generated concepts.'],
+  ]
+  return (
+    <section className="page narrow">
+      <div className="ptitle"><p className="eyebrow">Legal</p><h1>Legal information</h1><Thread /></div>
+      <div className="accs">{items.map(([q, a], i) => <Acc key={q} t={q} open={i === 0}>{a}</Acc>)}</div>
+    </section>
+  )
+}
+
 /* ---------------- app ---------------- */
-const pages = ['home', 'collections', 'maison', 'ledger', 'film', 'boutiques', 'services', ...objects.map((o) => o.id)]
+const pages = ['home', 'collections', 'maison', 'ledger', 'film', 'boutiques', 'services', 'legal', ...objects.map((o) => o.id)]
 const readHash = () => { const h = location.hash.slice(1); return pages.includes(h) ? h : 'home' }
 
 export default function App() {
@@ -486,7 +508,7 @@ export default function App() {
   const replay = () => { if (route === 'home') { scrollTo(0, 0); setIntro(true) } else go('home') }
   let body
   if (byId[route]) body = <Product id={route} go={go} />
-  else body = { home: <Home go={go} />, collections: <Collections go={go} />, maison: <Maison go={go} />, ledger: <Ledger />, film: <Film go={go} />, boutiques: <Boutiques />, services: <Services go={go} /> }[route]
+  else body = { home: <Home go={go} />, collections: <Collections go={go} />, maison: <Maison go={go} />, ledger: <Ledger />, film: <Film go={go} />, boutiques: <Boutiques />, services: <Services go={go} />, legal: <Legal /> }[route]
   return (
     <>
       {intro && <Opening done={endIntro} />}
