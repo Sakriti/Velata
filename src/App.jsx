@@ -167,7 +167,7 @@ function Hero({ go }) {
   }, [])
   if (vid) return (
     <section className="hero film-on">
-      <video className="hv" src="media/film.mp4" autoPlay muted loop playsInline onError={() => setVid(false)} onLoadedData={(e) => e.currentTarget.classList.add('on')} />
+      <video className="hv" src="media/velata-film.mp4" autoPlay muted loop playsInline onError={() => setVid(false)} onLoadedData={(e) => e.currentTarget.classList.add('on')} />
       <div className="hcap light"><p className="eyebrow light">The campaign</p><h1>Nazar</h1><button className="ul light" onClick={() => go('film')}>Watch the film</button></div>
     </section>
   )
@@ -392,7 +392,7 @@ function Film({ go }) {
   return (
     <section className="page">
       <div className="ptitle"><p className="eyebrow">The campaign</p><h1>Nazar</h1><p className="lede">A film about the gaze that follows success, and the things we give to turn it away.</p><Thread /></div>
-      <div className="film">{vid ? <video src="media/film.mp4" controls playsInline preload="metadata" onError={() => setVid(false)} /> : <div className="poster"><Mark s={64} /><p>The film premieres soon.</p></div>}</div>
+      <div className="film">{vid ? <video src="media/velata-film.mp4" controls playsInline preload="metadata" onError={() => setVid(false)} /> : <div className="poster"><Mark s={64} /><p>The film premieres soon.</p></div>}</div>
       <div className="sec"><div className="sech"><p className="eyebrow">In the film</p><h2>The objects</h2></div><Strip go={go} /></div>
     </section>
   )
