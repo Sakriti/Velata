@@ -487,6 +487,7 @@ function Rituals({ go }) {
         <div key={h} className="regiven" style={{ marginTop: 56 }}>
           <p className="eyebrow">{h}</p><p className="lede">{l}</p>
           <ol className="usteps">{items.map(([t, d], j) => <li key={t}><em>{j + 1}</em><div><strong>{t}</strong><p>{d}</p></div></li>)}</ol>
+          {h === 'To give' && <div style={{ marginTop: 32 }}><Ph src="media/twelve-nights.webp" alt="The Twelve Nights: a black cabinet of twelve drawers numbered I to XII, drawer VII open on a gold lining, tied with black thread and a white tag, beside two candles with gold leaves and a ledger card" r="4 / 3" k="given" /><p className="soft small center" style={{ marginTop: 12 }}>The Twelve Nights, 2026</p></div>}
         </div>
       ))}
       <p className="soft small center" style={{ marginTop: 48 }}>The candles, the fragrance and The Threshold are available at the salons and by request. The Twelve Nights cannot be bought. It is sent, by hand, to the people the house chooses each year, and each name is written in the ledger.</p>
